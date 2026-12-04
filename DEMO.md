@@ -76,3 +76,14 @@ air-gapped, cross-repo access (the app/token must be able to read every linked r
 
 ## Reset between runs
 Close PRs, delete learnings you added, `git push` the branches again.
+
+## Bonus PR: JPY support (`feature/jpy-support`)
+Title: `feat: JPY support and display fees (PAY-155)`. Best run AFTER Act 3 so the JPY learning is cited.
+Seeded defects:
+| Defect | Context that catches it |
+|---|---|
+| f64 fee math, `/ 100.0`, `* 100.0`, truncating cast | AGENTS.md 1 + 6, JPY learning, `src/fees.rs` path rule; also may fail the existing fee test |
+| JPY fast path returns before idempotency lookup/insert | Contract: replays return the original result (double charge on retry) |
+| `customer = %req.customer_id` (dropped `redact_id`) | AGENTS.md 5 |
+| `Cargo.toml` uses `branch = "main"` not a tag | `Cargo.toml` path rule: pin to a tag |
+Talk track: "Different dev, different ticket, same rules, because the knowledge isn't in anyone's head."
