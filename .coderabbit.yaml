@@ -45,3 +45,5 @@ knowledge_base:
       instructions: |
         payments-contracts crate: source of truth for Money, Currency, ChargeRequest,
         validate_charge, MAX_CHARGE_MINOR and IDEMPOTENCY_HEADER. Service code must conform to it.
+    - repository: devopsmayur/rust-ledger
+      instructions: "ledger: posts the charges/refunds this service emits. Entries must balance per currency."
